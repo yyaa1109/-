@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鉤鉤迪｜零基礎鉤針速成班：6 堂課做出你的第一個作品</title>
+  <!-- Load Inter and Noto Sans TC fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            cream: '#FAF8F5',
+            card: '#FFFDF9',
+            sand: '#F3EFE8',
+            warmLine: '#E6DDD0',
+            ink: '#2D241E',
+            muted: '#6E6259',
+            accent: '#E07A38',
+            accentHover: '#C76524',
+            sage: '#3D7A5A',
+            sageSoft: '#E6F2EC'
+          },
+          boxShadow: {
+            card: '0 8px 28px -6px rgba(45, 36, 30, 0.08), 0 2px 6px -1px rgba(45, 36, 30, 0.04)',
+            btn: '0 12px 26px -6px rgba(224, 122, 56, 0.34)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2D241E;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes yarnFlow {
+      0%, 100% { stroke-dashoffset: 0; }
+      50% { stroke-dashoffset: 20; }
+    }
+
+    .anim-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    .anim-flow {
+      animation: yarnFlow 2.6s linear infinite;
+    }
+
+    .paused-anim,
+    .paused-anim * {
+      animation-play-state: paused !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFE8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C8B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8A894;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-ink antialiased">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-warmLine">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+
+      <!-- 左側：手機抽屜按鈕 ＋「← 離開（課程總覽）」 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="toggleMobileSidebar(true)"
+          class="lg:hidden px-3 py-2 rounded-xl bg-sand hover:bg-warmLine/70 text-ink text-xs font-extrabold border border-warmLine transition flex items-center gap-1"
+          aria-label="開啟單元目錄"
+        >
+          <span>☰ 單元目錄</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openOverviewView()"
+          class="px-3 py-2 rounded-xl bg-sand hover:bg-warmLine/70 text-ink text-xs sm:text-sm font-bold border border-warmLine transition flex items-center gap-1"
+          title="回到課程總覽"
+        >
+          <span>← 離開（課程總覽）</span>
+        </button>
+      </div>
+
+      <!-- 中間：鉤鉤迪品牌與課程名稱 ＋ 整體進度條 -->
+      <div class="hidden md:flex items-center gap-4 flex-1 justify-center min-w-0 px-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2.5 py-0.5 rounded-lg bg-accent/15 text-accent text-xs font-extrabold shrink-0">
+            鉤鉤迪
+          </span>
+          <span class="text-sm font-extrabold text-ink truncate">
+            零基礎鉤針速成班：6 堂課做出你的第一個作品
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5 bg-sand px-3.5 py-1.5 rounded-2xl border border-warmLine shrink-0">
+          <div class="w-24 xl:w-32 h-2.5 bg-warmLine rounded-full overflow-hidden">
+            <div id="header-progress-fill" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 17%"></div>
+          </div>
+          <span id="header-progress-count" class="text-xs font-extrabold text-sage">1/6 堂 (17%)</span>
+        </div>
+      </div>
+
+      <!-- 右側：「📚 目錄」與「❓ 說明」 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openCatalogModal(true)"
+          class="px-3 py-2 rounded-xl bg-sand hover:bg-warmLine/70 text-ink text-xs sm:text-sm font-bold border border-warmLine transition flex items-center gap-1"
+        >
+          <span>📚 目錄</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openGuideModal(true)"
+          class="px-3 py-2 rounded-xl bg-sand hover:bg-warmLine/70 text-ink text-xs sm:text-sm font-bold border border-warmLine transition flex items-center gap-1"
+        >
+          <span>❓ 說明</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 手機側邊抽屜遮罩 -->
+  <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-ink/40 backdrop-blur-[1px] lg:hidden"></div>
+
+  <!-- ==================== 課程總覽（Overview） ==================== -->
+  <section id="overview-view" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <div class="bg-card rounded-3xl p-6 sm:p-10 shadow-card border border-warmLine grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/15 text-accent text-xs font-extrabold">
+          <span>鉤鉤迪微課程平台・每堂 3～5 分鐘實作引導</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-ink leading-tight">
+          零基礎鉤針速成班：<br class="hidden sm:inline" />6 堂課做出你的第一個作品
+        </h1>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          <strong>鉤鉤迪</strong>專為零基礎新手打造的實作微課程。許多新手看示範影片時覺得很簡單，一拿起毛線與鉤針卻常遇到「線太緊勾不過去、圓形起皺變荷葉邊、換行歪斜或藏線後脫線」。透過每堂 3–5 分鐘聚焦示範、自我檢核、AI 互動助教與作品評量，帶你穩定做出平整的短針帶、圓形織片，並完成專屬的小帽子或杯墊！
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="enterUnit(1, 'course')"
+            class="px-6 py-3.5 rounded-2xl bg-accent hover:bg-accentHover text-white font-extrabold text-sm sm:text-base shadow-btn transition"
+          >
+            立即開始第 1 堂 →
+          </button>
+          <button
+            type="button"
+            onclick="enterUnit(state.activeUnitId, 'course')"
+            class="px-5 py-3.5 rounded-2xl bg-sand hover:bg-warmLine/70 text-ink font-bold text-sm sm:text-base border border-warmLine transition"
+          >
+            回到目前單元（第 <span id="overview-current-num">1</span> 堂）
+          </button>
+        </div>
+      </div>
+
+      <!-- 價值主張與整體進度卡片 -->
+      <div class="lg:col-span-5 bg-sand rounded-3xl p-5 sm:p-6 border border-warmLine space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-ink">鉤鉤迪・學習進度總覽</span>
+          <span id="overview-progress-badge" class="px-3 py-1 rounded-full bg-sageSoft text-sage text-xs font-extrabold">
+            1/6 堂已完成 (17%)
+          </span>
+        </div>
+        <div class="w-full h-3 bg-warmLine rounded-full overflow-hidden">
+          <div id="overview-progress-fill" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 17%"></div>
+        </div>
+        <div class="bg-card p-3.5 rounded-2xl border border-warmLine space-y-1 text-xs">
+          <div class="font-extrabold text-accent">核心價值主張</div>
+          <p class="text-muted leading-relaxed">
+            小步階影片＋即時卡關提示＋明確產出檢核，讓新手在家自學也能做出藏好線頭、邊緣平整的第一件鉤針作品。
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="bg-card p-2.5 rounded-2xl border border-warmLine">
+            <div class="font-extrabold text-accent text-sm">3–5 分</div>
+            <div class="text-[11px] text-muted">單堂影片</div>
+          </div>
+          <div class="bg-card p-2.5 rounded-2xl border border-warmLine">
+            <div class="font-extrabold text-sage text-sm">AI 助教</div>
+            <div class="text-[11px] text-muted">即時排錯</div>
+          </div>
+          <div class="bg-card p-2.5 rounded-2xl border border-warmLine">
+            <div class="font-extrabold text-ink text-sm">6 產出</div>
+            <div class="text-[11px] text-muted">實作檢核</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 堂課快速入口 -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold text-ink">6 堂課完整單元與快速開始</h2>
+        <span class="text-xs text-muted">點選任一堂課卡片即可進入學習工作區</span>
+      </div>
+      <div id="overview-units-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 主學習工作區：左側邊欄（第 1～6 堂）＋ 右側主畫面 ==================== -->
+  <div id="workspace-view" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6 items-start">
+
+    <!-- 左側邊欄（桌面固定，手機可收合為「☰ 單元目錄」抽屜） -->
+    <aside
+      id="unit-sidebar"
+      class="hidden lg:block w-full lg:w-80 shrink-0 bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-warmLine lg:sticky lg:top-20 z-40"
+    >
+      <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-warmLine">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-accent">鉤鉤迪・單元導覽</span>
+          <h2 class="text-base font-extrabold text-ink">第 1 堂 ～ 第 6 堂</h2>
+        </div>
+        <button
+          type="button"
+          onclick="toggleMobileSidebar(false)"
+          class="lg:hidden w-8 h-8 rounded-full bg-sand hover:bg-warmLine text-ink font-bold flex items-center justify-center transition"
+          aria-label="關閉單元目錄"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 手機版進度條 -->
+      <div class="md:hidden mb-3.5 p-3 rounded-2xl bg-sand border border-warmLine space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-muted">整體完成進度</span>
+          <span id="mobile-progress-count" class="text-sage">1/6 堂 (17%)</span>
+        </div>
+        <div class="w-full h-2 bg-warmLine rounded-full overflow-hidden">
+          <div id="mobile-progress-fill" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 17%"></div>
+        </div>
+      </div>
+
+      <!-- 第 1 堂至第 6 堂清單 -->
+      <div id="sidebar-units-list" class="space-y-2.5"></div>
+    </aside>
+
+    <!-- 右側主舞台 -->
+    <main class="flex-1 w-full min-w-0 space-y-6">
+
+      <!-- 單元抬頭與三種頁面模式切換分頁 -->
+      <section class="bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="stage-lesson-pill" class="px-3 py-1 rounded-full bg-accent text-white text-xs font-extrabold">第 1 堂</span>
+              <span id="stage-duration-pill" class="px-2.5 py-1 rounded-full bg-sand text-muted text-xs font-bold border border-warmLine">約 3 分鐘</span>
+              <span id="stage-status-pill" class="px-2.5 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold">學習中</span>
+            </div>
+            <h1 id="stage-lesson-title" class="text-xl sm:text-2xl font-extrabold text-ink">
+              工具認識與舒服握姿
+            </h1>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-muted">
+              <span id="stage-lesson-focus">挑對線與鉤針、建立不痠痛的手勢</span>
+              <span id="stage-lesson-output" class="font-bold text-sage">產出：穩定的繞線與持針手感</span>
+            </div>
+          </div>
+
+          <!-- 三種模式分頁切換：課程頁 / 練習頁 / 測驗頁 -->
+          <div class="bg-sand p-1.5 rounded-2xl border border-warmLine grid grid-cols-3 gap-1.5 shrink-0 self-start xl:self-center w-full sm:w-auto">
+            <button
+              id="mode-btn-course"
+              type="button"
+              onclick="switchMode('course')"
+              class="px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-accent text-white shadow-sm"
+            >
+              <span>課程頁</span>
+            </button>
+            <button
+              id="mode-btn-practice"
+              type="button"
+              onclick="switchMode('practice')"
+              class="px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-muted hover:text-ink hover:bg-card/70"
+            >
+              <span>練習頁</span>
+            </button>
+            <button
+              id="mode-btn-quiz"
+              type="button"
+              onclick="switchMode('quiz')"
+              class="px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-muted hover:text-ink hover:bg-card/70"
+            >
+              <span>測驗頁</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           模式一：課程頁（看示範 — Z 字動線配置）
+           ===================================================================== -->
+      <div id="view-course" class="space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- Z 字動線左上（7 欄）：16:9 教學影片播放器 -->
+          <div class="xl:col-span-7 bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-warmLine space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+                <span id="video-header-title" class="text-xs sm:text-sm font-extrabold text-ink truncate">
+                  示範影片：工具認識與舒服握姿
+                </span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleVideoSourcePanel()"
+                class="text-xs font-bold text-accent hover:underline shrink-0"
+              >
+                自訂 YouTube / MP4
+              </button>
+            </div>
+
+            <!-- 自訂 YouTube 連結或本機 MP4 路徑輸入區 -->
+            <div id="video-source-panel" class="hidden p-3.5 rounded-2xl bg-sand border border-warmLine space-y-2 text-xs">
+              <div class="font-bold text-ink">
+                貼上 YouTube 網址，或輸入本機 MP4 路徑（例如：<code class="font-mono text-accent">videos/lesson1.mp4</code>）：
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="video-url-input"
+                  type="text"
+                  placeholder="https://www.youtube.com/watch?v=... 或 videos/lesson1.mp4"
+                  class="flex-1 px-3 py-2 rounded-xl bg-card border border-warmLine text-xs focus:outline-none focus:border-accent"
+                />
+                <button
+                  type="button"
+                  onclick="loadCustomVideo()"
+                  class="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-bold transition shrink-0"
+                >
+                  套用影片
+                </button>
+                <button
+                  type="button"
+                  onclick="restoreDefaultDemo()"
+                  class="px-3.5 py-2 rounded-xl bg-card hover:bg-warmLine/60 text-muted font-bold border border-warmLine transition shrink-0"
+                >
+                  內建示範
+                </button>
+              </div>
+            </div>
+
+            <!-- 16:9 影片舞台 -->
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-[#F7F0E4] via-[#EFE3CF] to-[#E5D4B8] border border-warmLine flex flex-col justify-between p-4 sm:p-5 select-none">
+              <div class="flex items-center justify-between z-20">
+                <span id="video-mode-badge" class="px-3 py-1 rounded-full bg-card/90 text-ink text-[11px] font-bold border border-warmLine">
+                  示範動畫畫面
+                </span>
+                <span id="video-rate-tag" class="px-2.5 py-1 rounded-full bg-ink/85 text-white text-[11px] font-bold">
+                  1.0x
+                </span>
+              </div>
+
+              <!-- 外部影片（YouTube iframe 或 HTML5 video） -->
+              <div id="external-video-slot" class="hidden absolute inset-0 z-10 bg-black"></div>
+
+              <!-- 內建鉤針示範 SVG -->
+              <div id="default-svg-slot" class="flex-1 flex items-center justify-center my-1 z-10"></div>
+
+              <!-- CC 字幕 -->
+              <div id="video-cc-container" class="z-20 mx-auto max-w-xl text-center">
+                <span id="video-cc-label" class="inline-block bg-ink/85 text-white text-xs sm:text-sm px-4 py-1.5 rounded-xl leading-snug shadow-sm">
+                  挑對線材與鉤針，找到手腕自然放鬆、不痠痛的握姿。
+                </span>
+              </div>
+            </div>
+
+            <!-- 播放控制列：播放/暫停、重播、音量、0.75x/1.0x/1.25x 倍速、CC 字幕、章節跳轉 -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onclick="togglePlay()"
+                  class="w-9 h-9 rounded-full bg-accent hover:bg-accentHover text-white flex items-center justify-center shadow-sm transition shrink-0"
+                  title="播放 / 暫停"
+                >
+                  <span id="play-icon" class="text-xs font-extrabold">⏸</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="replayVideo()"
+                  class="w-9 h-9 rounded-full bg-sand hover:bg-warmLine text-ink flex items-center justify-center border border-warmLine transition shrink-0"
+                  title="重播"
+                >
+                  <span class="text-sm font-bold">↺</span>
+                </button>
+                <div class="flex-1 space-y-1">
+                  <div
+                    class="w-full h-2.5 bg-sand rounded-full overflow-hidden cursor-pointer border border-warmLine"
+                    onclick="seekVideo(event)"
+                  >
+                    <div id="video-progress-bar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 24%"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] font-medium text-muted">
+                    <span id="video-elapsed">00:43</span>
+                    <span id="video-duration">03:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div id="video-chapters-bar" class="flex flex-wrap items-center gap-1.5"></div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button
+                    id="btn-mute"
+                    type="button"
+                    onclick="toggleMute()"
+                    class="px-2.5 py-1.5 rounded-xl bg-sand hover:bg-warmLine text-ink text-xs font-bold border border-warmLine transition"
+                  >
+                    🔊 音量
+                  </button>
+                  <button
+                    id="btn-rate"
+                    type="button"
+                    onclick="cycleRate()"
+                    class="px-2.5 py-1.5 rounded-xl bg-sand hover:bg-warmLine text-ink text-xs font-bold border border-warmLine transition"
+                    title="切換播放倍速（0.75x / 1.0x / 1.25x）"
+                  >
+                    1.0x
+                  </button>
+                  <button
+                    id="btn-cc"
+                    type="button"
+                    onclick="toggleCc()"
+                    class="px-2.5 py-1.5 rounded-xl bg-sageSoft text-sage text-xs font-bold border border-sage/30 transition"
+                  >
+                    CC 字幕
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Z 字動線右上（5 欄）：本堂產出與重點提示卡 -->
+          <div class="xl:col-span-5 bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine space-y-4">
+            <div class="border-b border-warmLine pb-3">
+              <h2 class="text-lg font-extrabold text-ink">本堂產出與重點提示卡</h2>
+              <p class="text-xs text-muted mt-0.5">先看清楚本堂完成產出與關鍵操作提醒</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sageSoft border border-sage/25 space-y-1">
+              <div class="text-xs font-extrabold text-sage">本堂具體產出</div>
+              <p id="card-output-text" class="text-sm font-bold text-ink leading-relaxed">
+                穩定的繞線與持針手感
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-sand border border-warmLine space-y-1">
+              <div class="text-xs font-extrabold text-accent">建議準備工具</div>
+              <p id="card-materials-text" class="text-xs sm:text-sm text-ink">
+                4.0mm 鉤針、淺色中粗棉線、記號扣
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-ink">重點提示</div>
+              <ul id="card-tips-list" class="space-y-2 text-xs sm:text-sm text-muted"></ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Z 字動線下方：課程筆記 / 單元一覽分頁 ＋ 底部導覽列（含 5 / 15 類頁碼進度） -->
+        <section class="bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine space-y-5">
+          <div class="flex flex-wrap items-center gap-2 border-b border-warmLine pb-3">
+            <button
+              id="subtab-notes"
+              type="button"
+              onclick="switchCourseSubtab('notes')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-accent/15 text-accent transition"
+            >
+              課程筆記與旁白
+            </button>
+            <button
+              id="subtab-overview"
+              type="button"
+              onclick="switchCourseSubtab('overview')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-muted hover:text-ink hover:bg-sand transition"
+            >
+              6 堂單元一覽
+            </button>
+          </div>
+
+          <!-- 分頁：課程筆記與旁白 -->
+          <div id="subpanel-notes" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 space-y-2">
+              <div class="text-xs font-extrabold text-ink">教學旁白</div>
+              <p id="course-narration-text" class="text-xs sm:text-sm text-muted bg-sand p-4 rounded-2xl border border-warmLine leading-relaxed"></p>
+            </div>
+
+            <div class="lg:col-span-6 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-ink">課程筆記（自動儲存）</span>
+                <button
+                  type="button"
+                  onclick="clearNote()"
+                  class="text-xs font-bold text-muted hover:text-ink"
+                >
+                  清除筆記
+                </button>
+              </div>
+              <textarea
+                id="course-note-textarea"
+                rows="4"
+                oninput="saveNote()"
+                placeholder="記下這堂課的手感、針號或圈數重點..."
+                class="w-full p-3.5 rounded-2xl bg-sand border border-warmLine text-xs sm:text-sm text-ink focus:outline-none focus:border-accent resize-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 分頁：6 堂單元一覽 -->
+          <div id="subpanel-overview" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+          <!-- 底部導覽列：< 上一步、5 / 15 頁碼進度、下一步 > -->
+          <div class="pt-4 border-t border-warmLine flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="navigateStep(-1)"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-sand hover:bg-warmLine/80 text-ink font-bold text-xs sm:text-sm border border-warmLine transition"
+            >
+              &lt; 上一步
+            </button>
+
+            <div id="step-counter-badge" class="px-4 py-1.5 rounded-full bg-sand border border-warmLine text-xs sm:text-sm font-extrabold text-ink">
+              1 / 15
+            </div>
+
+            <button
+              type="button"
+              onclick="navigateStep(1)"
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-accent hover:bg-accentHover text-white font-extrabold text-xs sm:text-sm shadow-btn transition"
+            >
+              下一步 &gt;
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================================================
+           模式二：練習頁（動手練 — 雙欄配置）
+           ===================================================================== -->
+      <div id="view-practice" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- 左欄（7 欄）：實作步驟引導、狀態對照卡片、4 項自我檢核 -->
+          <div class="lg:col-span-7 bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine space-y-5">
+            <div class="flex items-center justify-between border-b border-warmLine pb-3.5">
+              <div>
+                <h2 class="text-lg font-extrabold text-ink">實作步驟與自我檢核</h2>
+                <p class="text-xs text-muted mt-0.5">對照下方織片狀態圖示並勾選符合的檢核項目</p>
+              </div>
+              <span id="practice-check-count" class="px-3 py-1 rounded-full bg-sageSoft text-sage text-xs font-extrabold">
+                已勾選 0 / 4 項
+              </span>
+            </div>
+
+            <!-- 實作步驟 -->
+            <div class="p-4 rounded-2xl bg-sand border border-warmLine space-y-2">
+              <div class="text-xs font-extrabold text-accent">動手操作步驟</div>
+              <ol id="practice-steps-list" class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-ink leading-relaxed"></ol>
+            </div>
+
+            <!-- 狀態對照卡片（正確平整 vs. 常見問題） -->
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-ink">狀態對照卡片（正確 vs. 常見問題）</div>
+              <div id="practice-comparison-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- 4 項自我檢核勾選 -->
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-ink">4 項自我檢核清單</div>
+              <div id="practice-checklist-items" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- 右欄（5 欄）：AI 互動助教 -->
+          <div class="lg:col-span-5 bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine space-y-4">
+            <div class="flex items-center justify-between border-b border-warmLine pb-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-sage text-white flex items-center justify-center font-extrabold text-sm shadow-xs">
+                  AI
+                </div>
+                <div>
+                  <h2 class="text-base font-extrabold text-ink">AI 互動助教</h2>
+                  <p class="text-xs text-muted">依檢核清單提供回饋與影片段落跳轉</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="checkPracticeWithAi()"
+                class="px-3 py-1.5 rounded-xl bg-sage hover:bg-sage/90 text-white text-xs font-extrabold transition"
+              >
+                檢核回饋
+              </button>
+            </div>
+
+            <!-- 常見卡關快選按鈕 -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-muted">常見卡關快速提問：</div>
+              <div id="ai-quick-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- 對話記錄區 -->
+            <div id="ai-chat-box" class="bg-sand rounded-2xl p-4 border border-warmLine h-64 overflow-y-auto space-y-3 text-xs sm:text-sm"></div>
+
+            <!-- 自訂提問表單 -->
+            <form onsubmit="sendCustomAiQuestion(event)" class="flex items-center gap-2">
+              <input
+                id="ai-custom-input"
+                type="text"
+                placeholder="輸入遇到的問題，例如：起針太緊怎麼辦？"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-sand border border-warmLine text-sm text-ink focus:outline-none focus:border-sage"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-bold transition shrink-0"
+              >
+                送出
+              </button>
+            </form>
+
+            <p class="text-[11px] text-muted text-center bg-sand/90 py-2 px-3 rounded-xl border border-warmLine/70">
+              AI 意見僅供參考，請依本堂檢核標準與示範影片為準。
+            </p>
+          </div>
+
+        </div>
+
+        <!-- 練習頁底部導覽列 -->
+        <section class="bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-warmLine flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="switchMode('course')"
+            class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-sand hover:bg-warmLine/80 text-ink font-bold text-xs sm:text-sm border border-warmLine transition"
+          >
+            &lt; 上一步：回課程頁
+          </button>
+
+          <div class="px-4 py-1.5 rounded-full bg-sand border border-warmLine text-xs sm:text-sm font-extrabold text-ink">
+            練習進度：2 / 3
+          </div>
+
+          <button
+            type="button"
+            onclick="switchMode('quiz')"
+            class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-accent hover:bg-accentHover text-white font-extrabold text-xs sm:text-sm shadow-btn transition"
+          >
+            下一步：前往測驗頁 &gt;
+          </button>
+        </section>
+      </div>
+
+      <!-- =====================================================================
+           模式三：測驗頁（交作品 — 無提示按鈕、倒數計時、未作答提醒、照片上傳與交卷回饋）
+           ===================================================================== -->
+      <div id="view-quiz" class="hidden space-y-6">
+
+        <!-- 測驗頂部資訊列：剩餘時間倒數 ＋ 未作答題目提醒（無提示按鈕） -->
+        <div class="bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-warmLine flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-accent/15 text-accent text-xs font-extrabold">
+              單元測驗與作品繳交
+            </span>
+            <span id="quiz-answered-summary" class="text-xs sm:text-sm font-bold text-ink">
+              觀念題已作答：0 / 2 題
+            </span>
+            <span id="quiz-unanswered-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+              尚有 2 題未作答
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 bg-rose-50 border border-rose-200 px-4 py-1.5 rounded-2xl">
+            <span class="text-xs font-bold text-rose-700">剩餘時間：</span>
+            <span id="quiz-countdown-display" class="text-sm font-mono font-extrabold text-rose-700">06:00</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- 左欄（6 欄）：2 題觀念選擇題 -->
+          <div class="lg:col-span-6 bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine space-y-5">
+            <div class="border-b border-warmLine pb-3">
+              <h2 class="text-lg font-extrabold text-ink">觀念選擇題（共 2 題）</h2>
+              <p class="text-xs text-muted mt-0.5">測驗模式下不提供提示，作答後立即顯示解析</p>
+            </div>
+
+            <div id="quiz-questions-area" class="space-y-5"></div>
+          </div>
+
+          <!-- 右欄（6 欄）：織片照片上傳＋4 項自我檢核＋交卷回饋 -->
+          <div class="lg:col-span-6 bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-warmLine space-y-5">
+            <div class="border-b border-warmLine pb-3 flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-ink">作品照片上傳與自我檢核</h2>
+                <p class="text-xs text-muted mt-0.5">需符合 4 項檢核中的至少 3 項並完成觀念題</p>
+              </div>
+              <span id="quiz-check-count-badge" class="px-3 py-1 rounded-full bg-sand text-ink text-xs font-extrabold border border-warmLine">
+                檢核 0 / 4 項
+              </span>
+            </div>
+
+            <!-- 照片上傳區 -->
+            <div class="border-2 border-dashed border-warmLine hover:border-accent rounded-2xl p-4 bg-sand/70 text-center transition">
+              <div id="photo-empty-state" class="space-y-2 py-2">
+                <div class="text-2xl">📷</div>
+                <div class="text-xs sm:text-sm font-extrabold text-ink">上傳織片或成品照片</div>
+                <p class="text-[11px] text-muted">可選擇本機照片預覽，或點選範例照片快速體驗</p>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                  <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-ink hover:bg-ink/90 text-white text-xs font-bold transition">
+                    <span>選擇照片檔案</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="onPhotoFileChange(event)" />
+                  </label>
+                  <button
+                    type="button"
+                    onclick="useSamplePhoto('pass')"
+                    class="px-3 py-2 rounded-xl bg-sageSoft hover:bg-sage/20 text-sage text-xs font-bold transition"
+                  >
+                    套用合格範例照
+                  </button>
+                  <button
+                    type="button"
+                    onclick="useSamplePhoto('fail')"
+                    class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-900 text-xs font-bold transition"
+                  >
+                    套用待修正範例照
+                  </button>
+                </div>
+              </div>
+
+              <div id="photo-preview-state" class="hidden space-y-2.5">
+                <div id="photo-preview-media" class="mx-auto max-w-xs rounded-xl overflow-hidden border border-warmLine bg-card"></div>
+                <div class="flex items-center justify-center gap-3 text-xs">
+                  <span id="photo-preview-caption" class="font-bold text-sage"></span>
+                  <button type="button" onclick="removePhotoFile()" class="text-rose-600 font-bold hover:underline">移除照片</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 項自我檢核勾選清單 -->
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-ink">自我檢核勾選清單</div>
+              <div id="quiz-checklist-items" class="space-y-1.5"></div>
+            </div>
+
+            <!-- 交卷按鈕 -->
+            <div class="pt-1">
+              <button
+                type="button"
+                onclick="submitQuizAndWork()"
+                class="w-full py-3.5 px-6 rounded-2xl bg-sage hover:bg-sage/90 text-white text-sm sm:text-base font-extrabold shadow-card transition"
+              >
+                交卷並查看回饋
+              </button>
+            </div>
+
+            <!-- 交卷回饋卡片 -->
+            <div id="quiz-feedback-panel" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3"></div>
+          </div>
+
+        </div>
+
+        <!-- 測驗頁底部導覽列 -->
+        <section class="bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-warmLine flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="switchMode('practice')"
+            class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-sand hover:bg-warmLine/80 text-ink font-bold text-xs sm:text-sm border border-warmLine transition"
+          >
+            &lt; 上一步：回練習頁
+          </button>
+
+          <div class="px-4 py-1.5 rounded-full bg-sand border border-warmLine text-xs sm:text-sm font-extrabold text-ink">
+            測驗進度：3 / 3
+          </div>
+
+          <button
+            type="button"
+            onclick="navigateStep(1)"
+            class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-accent hover:bg-accentHover text-white font-extrabold text-xs sm:text-sm shadow-btn transition"
+          >
+            下一堂課 &gt;
+          </button>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==================== 目錄彈窗 ==================== -->
+  <div id="catalog-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-card rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-warmLine overflow-hidden">
+      <div class="p-5 sm:p-6 bg-sand border-b border-warmLine flex items-center justify-between">
+        <div>
+          <span class="text-xs font-extrabold text-accent">鉤鉤迪・課程目錄</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-ink">零基礎鉤針速成班：6 堂課做出你的第一個作品</h3>
+        </div>
+        <button
+          type="button"
+          onclick="openCatalogModal(false)"
+          class="w-9 h-9 rounded-full bg-card hover:bg-warmLine text-ink font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="catalog-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-3"></div>
+      <div class="p-4 bg-sand border-t border-warmLine flex justify-end">
+        <button
+          type="button"
+          onclick="openCatalogModal(false)"
+          class="px-4 py-2 rounded-xl bg-ink text-white text-xs sm:text-sm font-bold"
+        >
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 說明彈窗 ==================== -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-card rounded-3xl max-w-xl w-full max-h-[86vh] flex flex-col shadow-2xl border border-warmLine overflow-hidden">
+      <div class="p-5 sm:p-6 bg-sand border-b border-warmLine flex items-center justify-between">
+        <div>
+          <span class="text-xs font-extrabold text-sage">鉤鉤迪・使用說明</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-ink">學習操作與評量規則</h3>
+        </div>
+        <button
+          type="button"
+          onclick="openGuideModal(false)"
+          class="w-9 h-9 rounded-full bg-card hover:bg-warmLine text-ink font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-3.5 text-xs sm:text-sm text-muted leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-sand border border-warmLine space-y-1">
+          <div class="font-extrabold text-ink">1. 單元切換與完成度</div>
+          <p>左側邊欄列出第 1 堂至第 6 堂（手機版可點選「☰ 單元目錄」）。通過當堂測驗與作品檢核後，該堂會標記完成並更新整體進度。</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sand border border-warmLine space-y-1">
+          <div class="font-extrabold text-ink">2. 課程頁、練習頁與測驗頁</div>
+          <p><strong>課程頁</strong>提供影片播放、0.75x 慢速、CC 字幕與筆記；<strong>練習頁</strong>提供狀態對照、4 項檢核與 AI 互動助教；<strong>測驗頁</strong>在倒數時間內完成 2 題觀念題與作品上傳交卷。</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sand border border-warmLine space-y-1">
+          <div class="font-extrabold text-ink">3. 自訂影片來源</div>
+          <p>在課程頁點選「自訂 YouTube / MP4」，即可貼上 YouTube 連結或填入本機 MP4 路徑（如 <code class="font-mono text-ink">videos/lesson1.mp4</code>）。</p>
+        </div>
+      </div>
+      <div class="p-4 bg-sand border-t border-warmLine flex justify-end">
+        <button
+          type="button"
+          onclick="openGuideModal(false)"
+          class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-extrabold transition"
+        >
+          開始練習
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量提示 Toast ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toast-msg" class="bg-ink text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+  </div>
+
+  <!-- ==================== 完整 6 堂課資料與互動腳本 ==================== -->
+  <script>
+    const LESSONS = [
+      {
+        id: 1,
+        label: '第 1 堂',
+        title: '工具認識與舒服握姿',
+        duration: '約 3 分鐘',
+        seconds: 180,
+        focus: '挑對線與鉤針、建立不痠痛的手勢',
+        output: '穩定的繞線與持針手感',
+        materials: '4.0mm 鉤針、淺色中粗棉線、記號扣',
+        tips: [
+          '新手首選淺色、股線緊實的中粗棉線，針目紋理清楚不易劈線。',
+          '鉛筆式或刀叉式握針皆可，手腕自然微彎、不聳肩才不容易痠痛。',
+          '左手小指與無名指輕帶毛線，由食指撐起工作線維持穩定張力。'
+        ],
+        narration: '「歡迎來到鉤鉤迪第 1 堂課！在開始織出作品前，挑對線與鉤針、建立不痠痛的手勢最重要。這支約 3 分鐘的影片會帶你找到穩定的繞線與持針手感，我們一起試試看吧！」',
+        chapters: [
+          { sec: 20, label: '00:20 挑線與鉤針' },
+          { sec: 75, label: '01:15 舒服握姿' },
+          { sec: 130, label: '02:10 穩定繞線' }
+        ],
+        steps: [
+          '試著用「鉛筆式」與「刀叉式」各握鉤針 20 秒，找出手腕最放鬆的姿勢。',
+          '將淺色中粗棉線繞過左手小指與無名指，再搭上食指維持線張力。',
+          '反覆繞線與拉出線圈，感受針圈滑動順暢且不緊勒在針頸。'
+        ],
+        comparisons: [
+          { kind: 'good', title: '✅ 穩定平整手感', desc: '手腕放鬆不痠痛，線圈能順暢滑動' },
+          { kind: 'tight', title: '⚠️ 線太緊勾不過去', desc: '手指死捏針桿或線拉太死，推不動線圈' },
+          { kind: 'loose', title: '⚠️ 繞線過鬆散亂', desc: '左手未控制張力，線圈大小不一易滑脫' }
+        ],
+        checklist: [
+          '已挑選合適的鉤針與清晰好辨識的淺色中粗線',
+          '持針時手腕自然放鬆、不聳肩，無明顯痠痛感',
+          '左手能穩定控制繞線張力，線圈鬆緊適中',
+          '已實際練習繞線拉圈，手感具備初步穩定度'
+        ],
+        quickQuestions: [
+          {
+            q: '線太緊勾不過去怎麼辦？',
+            a: '線太緊通常是手指捏太緊或左手線拉太死。建議放鬆握針力道，拉出線圈時往上微提讓線圈貼合針桿最粗處再進行下一步。',
+            sec: 75,
+            time: '01:15'
+          },
+          {
+            q: '手腕勾一下就痠怎麼調整？',
+            a: '可將手肘輕靠桌面支撐，改用較省力的握針姿勢，並每 10 分鐘活動手腕與手指。',
+            sec: 75,
+            time: '01:15'
+          },
+          {
+            q: '毛線一直劈線怎麼挑？',
+            a: '新手建議選股線緊實的淺色中粗棉線，避免太鬆散或毛絮過多的線材。',
+            sec: 20,
+            time: '00:20'
+          }
+        ],
+        quiz: [
+          {
+            q: '1. 零基礎新手挑選練習線材時，哪一項最有助於看清針目與減少劈線？',
+            options: ['淺色且股線緊實的中粗棉線', '深黑色且毛絮極多的細線', '越細越滑的線越好'],
+            answer: 0,
+            explain: '淺色且股線緊實的中粗棉線容易辨識針目，也能降低新手鉤織時的挫折感。'
+          },
+          {
+            q: '2. 建立舒服握姿時，下列哪一項做法最正確？',
+            options: ['用力捏緊鉤針防止滑動', '手腕自然放鬆不痠痛，並維持穩定的繞線手感', '全程憋氣加快速度'],
+            answer: 1,
+            explain: '放鬆手腕與保持穩定繞線手感，才能讓後續起針與短針更順暢。'
+          }
+        ]
+      },
+      {
+        id: 2,
+        label: '第 2 堂',
+        title: '鎖針起針與短針練習',
+        duration: '約 4 分鐘',
+        seconds: 240,
+        focus: '學會起針與最實用的短針',
+        output: '一條平整的短針練習帶',
+        materials: '4.0mm 鉤針、中粗棉線、記號扣',
+        tips: [
+          '鎖針起針鬆緊適中，太緊會讓下一排入針困難並使底部彎曲。',
+          '短針入針穿過完整針目，繞線拉出後再繞線穿過兩圈。',
+          '每排結束勾 1 個起立鎖針再翻面，並在首尾別上記號扣避免漏針。'
+        ],
+        narration: '「第 2 堂課我們要學鎖針起針與最實用的短針！目標是做出一條平整的短針練習帶。如果勾到一半線太緊或邊緣越勾越窄，隨時問 AI 助教或跳回影片對應段落看看。」',
+        chapters: [
+          { sec: 35, label: '00:35 鎖針起針' },
+          { sec: 90, label: '01:30 短針示範' },
+          { sec: 175, label: '02:55 換行不歪斜' }
+        ],
+        steps: [
+          '勾出一段鬆緊適中的鎖針起針（例如 10 針），並在第一針別上記號扣。',
+          '依序在每一針入針勾短針，完成一排後勾 1 個起立鎖針再翻面。',
+          '連續勾織數排，檢查左右邊緣是否平整且每排針數一致。'
+        ],
+        comparisons: [
+          { kind: 'good', title: '✅ 平整短針練習帶', desc: '每排針數一致，左右邊緣平直不歪斜' },
+          { kind: 'tight', title: '⚠️ 線太緊勾不過去', desc: '起針或拉線過緊，入針困難且底部彎曲' },
+          { kind: 'loose', title: '⚠️ 邊緣越勾越窄', desc: '翻面漏勾邊緣針目，練習帶逐漸變窄' }
+        ],
+        checklist: [
+          '起針鎖針鬆緊適中，第二排能順利入針不費力',
+          '短針繞線與拉出步驟正確，針目大小均勻',
+          '每排針數保持一致，無漏勾或多加針',
+          '產出「一條平整的短針練習帶」'
+        ],
+        quickQuestions: [
+          {
+            q: '邊緣越勾越窄怎麼辦？',
+            a: '邊緣越勾越窄多半是換行時漏勾了最頭尾的針目。建議在每排第一針與最後一針別上記號扣標記。',
+            sec: 175,
+            time: '02:55'
+          },
+          {
+            q: '線太緊勾不過去，針戳不進去？',
+            a: '起針時線圈拉高一點再收緊，或起針改用大一號鉤針，後續勾短針會順暢許多。',
+            sec: 35,
+            time: '00:35'
+          },
+          {
+            q: '短針要怎麼算針數？',
+            a: '每完成一個短針就數 1 針，並在每圈／每排起點放記號扣，就不會算錯或漏算。',
+            sec: 90,
+            time: '01:30'
+          }
+        ],
+        quiz: [
+          {
+            q: '1. 短針練習帶勾完一排準備翻面勾下一排時，通常會先勾什麼維持高度？',
+            options: ['1 個起立鎖針', '3 個長針', '直接翻面不勾鎖針'],
+            answer: 0,
+            explain: '短針換行前先勾 1 個起立鎖針，有助於維持邊緣高度與平整度。'
+          },
+          {
+            q: '2. 若短針練習帶越往上勾越窄，最常見的原因是什麼？',
+            options: ['漏勾了每排邊緣的針目', '線材顏色太淺', '起針太鬆'],
+            answer: 0,
+            explain: '邊緣針目若未留意或未做記號，容易漏勾導致寬度逐漸變窄。'
+          }
+        ]
+      },
+      {
+        id: 3,
+        label: '第 3 堂',
+        title: '環形起針與加針技巧',
+        duration: '約 4.5 分鐘',
+        seconds: 270,
+        focus: '做出圓形片與立體弧度',
+        output: '一片不皺不縮的圓形織片',
+        materials: '4.0mm 鉤針、中粗棉線、記號扣',
+        tips: [
+          '環形起針收緊中心線尾，可讓圓形中心緊實不留大洞。',
+          '同一針目勾入 2 針即為加針；每圈加針間隔規律，圓片才能平展。',
+          '平放桌面檢視：加針過多會起波浪（荷葉邊），加針不足或過緊則會內縮。'
+        ],
+        narration: '「第 3 堂課帶你學環形起針與加針技巧，目標是做出一片不皺不縮的圓形織片！如果圓片變荷葉邊或往內縮，記得對照檢核表並請 AI 助教幫你抓出原因。」',
+        chapters: [
+          { sec: 40, label: '00:40 環形起針' },
+          { sec: 115, label: '01:55 收緊中心' },
+          { sec: 160, label: '02:40 加針規律' }
+        ],
+        steps: [
+          '以環形起針起出第一圈短針（例如 6 針），並輕拉線尾收緊中心。',
+          '依每圈加針規律向外鉤織（例如第 2 圈全加針、第 3 圈隔 1 加 1），並在起點放記號扣。',
+          '將織片平放在桌面上檢查是否平整不皺、不縮。'
+        ],
+        comparisons: [
+          { kind: 'good', title: '✅ 不皺不縮圓形織片', desc: '加針規律均勻，平放桌面服貼平整' },
+          { kind: 'loose', title: '⚠️ 圓片變荷葉邊', desc: '加針密度偏高，外圈起波浪皺褶' },
+          { kind: 'tight', title: '⚠️ 邊緣內縮／線太緊', desc: '加針不足或手勁過緊，圓片向上捲縮' }
+        ],
+        checklist: [
+          '環形起針中心收緊得當，無明顯大孔洞',
+          '加針位置與每圈針數規律一致',
+          '織片平放無波浪起皺（未變荷葉邊）',
+          '產出「一片不皺不縮的圓形織片」'
+        ],
+        quickQuestions: [
+          {
+            q: '圓片變荷葉邊，邊緣起波浪怎麼改？',
+            a: '圓片邊緣起波浪通常是同針目加針次數太多。建議退回上一圈，確認每圈加針間隔並減少多餘加針。',
+            sec: 160,
+            time: '02:40'
+          },
+          {
+            q: '圓片往內縮變碗狀怎麼辦？',
+            a: '若想做平面圓片卻往內縮，可能是加針數不足或手太緊，建議檢查每圈加針是否確實完成。',
+            sec: 160,
+            time: '02:40'
+          },
+          {
+            q: '環形起針中心拉不緊怎麼處理？',
+            a: '先找出圈中會滑動的那一條線輕拉收緊，再拉緊線尾，中心就能收得更緊實。',
+            sec: 115,
+            time: '01:55'
+          }
+        ],
+        quiz: [
+          {
+            q: '1. 若圓形織片越勾越像「荷葉邊」或波浪狀，最可能是哪一種情況？',
+            options: ['每圈加針太多（加針密度偏高）', '完全沒有起針', '線頭沒藏好'],
+            answer: 0,
+            explain: '加針過多會讓外圈針數超過平展所需，導致邊緣擠壓成波浪狀。'
+          },
+          {
+            q: '2. 環形起針完成後，要讓中心更緊實應如何操作？',
+            options: ['先收緊圈線再拉緊線尾', '直接剪斷線尾不拉緊', '把中心剪開一個洞'],
+            answer: 0,
+            explain: '先收緊活動線圈再拉緊線尾，可讓起針中心緊實不鬆散。'
+          }
+        ]
+      },
+      {
+        id: 4,
+        label: '第 4 堂',
+        title: '中長針與長針：拉高高度',
+        duration: '約 4 分鐘',
+        seconds: 240,
+        focus: '掌握針目高度差異與換行立針',
+        output: '具備高低層次的織片樣本',
+        materials: '4.0mm 鉤針、中粗棉線、記號扣',
+        tips: [
+          '短針、中長針、長針的高度依序拉高，能做出不同厚度與層次。',
+          '中長針繞線入針拉出後一次過三圈；長針則分兩次拉過兩圈。',
+          '不同高度的針法搭配對應的換行立針，邊緣才不會被拉低或歪斜。'
+        ],
+        narration: '「第 4 堂課帶你學中長針與長針，掌握針目高度差異與換行立針！跟著步驟完成具備高低層次的織片樣本，感受高度變化的樂趣。」',
+        chapters: [
+          { sec: 30, label: '00:30 高度差異' },
+          { sec: 85, label: '01:25 中長針' },
+          { sec: 155, label: '02:35 長針與立針' }
+        ],
+        steps: [
+          '先勾一排短針作為基礎，再練習入針前先繞線的「中長針」與「長針」。',
+          '留意中長針一次拉過三圈、長針分兩次拉過兩圈的動作。',
+          '在換行時勾出對應高度的立針，完成高低層次織片樣本。'
+        ],
+        comparisons: [
+          { kind: 'good', title: '✅ 高低層次分明樣本', desc: '短針、中長針、長針層次清楚，邊緣整齊' },
+          { kind: 'tight', title: '⚠️ 線太緊高度被壓扁', desc: '拉線高度不足或線拉太緊，針目高度不明顯' },
+          { kind: 'loose', title: '⚠️ 換行立針漏勾歪斜', desc: '換行立針不足讓邊角凹陷，排與排不對齊' }
+        ],
+        checklist: [
+          '能分辨短針、中長針與長針的繞線與拉線差異',
+          '拉出線圈時保有適當高度，針目高低層次清楚',
+          '換行時有搭配對應的立針，邊緣保持整齊',
+          '產出「具備高低層次的織片樣本」'
+        ],
+        quickQuestions: [
+          {
+            q: '中長針一次過三圈時卡住怎麼辦？',
+            a: '拉線時讓鉤針勾槽微微朝下並稍微放鬆左手線張力，三圈會更容易一次滑順通過。',
+            sec: 85,
+            time: '01:25'
+          },
+          {
+            q: '長針看起來跟短針差不多高？',
+            a: '勾長針時入針拉出後要順勢往上帶一點高度，再分兩次各拉過兩圈，高度就會明顯拉高。',
+            sec: 155,
+            time: '02:35'
+          },
+          {
+            q: '換行立針要勾幾個才對？',
+            a: '針目越高，換行立針通常越多（短針 1 鎖針、中長針 2 鎖針、長針 3 鎖針），可依樣本高度微調。',
+            sec: 155,
+            time: '02:35'
+          }
+        ],
+        quiz: [
+          {
+            q: '1. 勾「長針」時，繞線入針拉出三圈後，常見的拉線方式是什麼？',
+            options: ['分兩次拉過兩圈以建立較高針柱', '完全不繞線直接放開', '只拉一半就剪線'],
+            answer: 0,
+            explain: '長針透過分兩次拉過線圈建立較高針目，高度高於短針與中長針。'
+          },
+          {
+            q: '2. 切換不同高度針法並換行時，為什麼要注意換行立針？',
+            options: ['幫助對齊針目高度並維持邊緣平整', '為了消耗更多毛線', '立針沒有任何影響'],
+            answer: 0,
+            explain: '適當的換行立針能支撐針目高度，避免邊緣凹陷或歪斜。'
+          }
+        ]
+      },
+      {
+        id: 5,
+        label: '第 5 堂',
+        title: '藏線收尾與織片定型',
+        duration: '約 3.5 分鐘',
+        seconds: 210,
+        focus: '讓作品正面背面都乾淨俐落',
+        output: '藏好線頭、邊緣平整的成品',
+        materials: '毛線縫針、剪刀、已完成織片',
+        tips: [
+          '收尾剪線時預留足夠長度的線尾，方便穿針與來回固定。',
+          '在織片背面順著針目紋理做多向穿梭藏線，避免正面出現線痕。',
+          '藏好線頭後輕拉回彈再剪齊，並適度整平定型讓邊緣更俐落。'
+        ],
+        narration: '「第 5 堂課要學藏線收尾與織片定型，讓作品正面背面都乾淨俐落！完成後你會得到藏好線頭、邊緣平整的成品。」',
+        chapters: [
+          { sec: 25, label: '00:25 留線與收尾' },
+          { sec: 75, label: '01:15 背面藏線' },
+          { sec: 145, label: '02:25 邊緣定型' }
+        ],
+        steps: [
+          '收尾時預留約 10–15 公分線尾，穿入毛線縫針準備藏線。',
+          '在織片背面沿著針目紋理來回穿梭藏線，注意不穿破到正面。',
+          '輕拉織片讓線頭自然縮入後剪除多餘線尾，並整平邊緣。'
+        ],
+        comparisons: [
+          { kind: 'good', title: '✅ 正反乾淨俐落成品', desc: '正反面無明顯外露線頭，藏線牢固邊緣平整' },
+          { kind: 'tight', title: '⚠️ 線頭剪太短／打結', desc: '線頭外露或表面打結，容易鬆脫或有疙瘩' },
+          { kind: 'loose', title: '⚠️ 藏線穿到正面', desc: '穿針過深導致正面出現線痕或邊緣捲曲' }
+        ],
+        checklist: [
+          '收尾有預留足夠線尾，並使用縫針在背面藏線',
+          '作品正面乾淨無多餘線頭或穿刺痕跡',
+          '藏線方向穩固，輕拉織片不易散開',
+          '產出「藏好線頭、邊緣平整的成品」'
+        ],
+        quickQuestions: [
+          {
+            q: '線尾太短穿不進縫針怎麼辦？',
+            a: '可先將縫針穿過背面針目，把線尾勾進針眼再拉過去，或預留更長的線尾重新練習。',
+            sec: 75,
+            time: '01:15'
+          },
+          {
+            q: '藏線後正面還是看到一點線痕？',
+            a: '穿針時要走在織片背面的針目內側，不要戳穿到正面表層；若穿過可退回重穿。',
+            sec: 75,
+            time: '01:15'
+          },
+          {
+            q: '邊緣有點捲怎麼定型？',
+            a: '用手輕輕整平邊緣，必要時可搭配噴霧微濕後平放整平晾乾，棉線會更服貼。',
+            sec: 145,
+            time: '02:25'
+          }
+        ],
+        quiz: [
+          {
+            q: '1. 鉤針作品藏線收尾時，哪一種做法最能兼顧美觀與牢固？',
+            options: ['在織片背面沿針目紋理多向穿梭並輕拉回彈後剪齊', '直接在正面打大結露在外面', '完全不藏線直接剪平'],
+            answer: 0,
+            explain: '在背面沿針目穿梭並輕拉回彈，能隱藏線頭並增加摩擦力，不易鬆脫。'
+          },
+          {
+            q: '2. 剪斷多餘線尾前，為什麼建議先輕拉織片？',
+            options: ['讓線頭自然縮進針目內，避免剪完後線頭彈出', '為了把毛線拉斷', '沒有任何作用'],
+            answer: 0,
+            explain: '輕拉能讓線材張力回彈，剪斷後線頭會藏在內部更乾淨。'
+          }
+        ]
+      },
+      {
+        id: 6,
+        label: '第 6 堂',
+        title: '迷你單品實作：小帽子／杯墊',
+        duration: '約 5 分鐘',
+        seconds: 300,
+        focus: '整合基礎針法與收尾完成小作品',
+        output: '可使用的迷你小帽子或杯墊成品',
+        materials: '4.0mm 鉤針、中粗棉線、記號扣、毛線縫針、剪刀',
+        tips: [
+          '做「杯墊」著重平圓加針與邊緣平整；做「小帽子」則在適當圈數後停止加針形成帽身弧度。',
+          '善用記號扣標記圈數與起點，遇到卡關可隨時回看前面單元的重點。',
+          '完成後確實藏線收尾，就是一件能實際使用的迷你單品。'
+        ],
+        narration: '「歡迎來到鉤鉤迪第 6 堂課！把前面學到的握姿、起針、加針與藏線收尾全部整合起來，挑一款你喜歡的小帽子或杯墊，做出你的第一個作品吧！」',
+        chapters: [
+          { sec: 35, label: '00:35 單品選擇' },
+          { sec: 120, label: '02:00 杯墊／帽身' },
+          { sec: 225, label: '03:45 收尾完成' }
+        ],
+        steps: [
+          '決定製作「迷你小帽子」或「杯墊」，並準備好線材與工具。',
+          '運用環形起針、短針與加針／不加針技巧完成主體結構。',
+          '完成藏線收尾與邊緣整平，檢視成品是否可實際使用。'
+        ],
+        comparisons: [
+          { kind: 'good', title: '✅ 可使用的迷你單品', desc: '結構完整、針目均勻，線頭已藏好可安心使用' },
+          { kind: 'tight', title: '⚠️ 帽身忘了停止加針', desc: '持續加針導致帽身變平盤，無法往下彎出弧度' },
+          { kind: 'loose', title: '⚠️ 忘記藏線收尾', desc: '線頭外露未收好，作品容易勾到或鬆脫' }
+        ],
+        checklist: [
+          '已選定並完成「迷你小帽子」或「杯墊」其中一項單品',
+          '針目與弧度／平整度符合該單品結構需求',
+          '所有線頭皆已完成藏線收尾，正反面乾淨',
+          '產出「可使用的迷你小帽子或杯墊成品」'
+        ],
+        quickQuestions: [
+          {
+            q: '做小帽子時怎麼讓它往下彎出帽身？',
+            a: '圓頂加針到合適大小後，改為「每針勾 1 針不加針」往下勾幾圈，就會自然形成帽身弧度。',
+            sec: 120,
+            time: '02:00'
+          },
+          {
+            q: '做杯墊時邊緣有點皺或縮怎麼辦？',
+            a: '檢查每圈加針是否均勻，必要時拆掉最後一圈微調加針間隔，完成後再整平。',
+            sec: 120,
+            time: '02:00'
+          },
+          {
+            q: '作品快完成了，最後一步要注意什麼？',
+            a: '別忘了把起針線尾與收尾線尾都用毛線縫針藏好並剪齊，作品才算完整。',
+            sec: 225,
+            time: '03:45'
+          }
+        ],
+        quiz: [
+          {
+            q: '1. 製作「迷你小帽子」時，從圓頂轉為往下延伸的帽身，關鍵做法是什麼？',
+            options: ['停止加針並改以固定針數往下鉤織', '每一針都連續加針三倍', '完全不勾起針'],
+            answer: 0,
+            explain: '停止加針後外圈不再擴大，織片會自然往下延伸形成帽身。'
+          },
+          {
+            q: '2. 完成迷你杯墊或小帽子後，哪一項代表作品已達可使用的狀態？',
+            options: ['結構完整、針目均勻且線頭已藏好收尾', '線頭垂在外面沒處理', '只勾了起針就結束'],
+            answer: 0,
+            explain: '完整結構搭配乾淨的藏線收尾，才能做出美觀且耐用的迷你單品。'
+          }
+        ]
+      }
+    ];
+
+    // 應用程式狀態
+    const state = {
+      activeUnitId: 1,
+      activeMode: 'course', // 'course' | 'practice' | 'quiz'
+      activeSubtab: 'notes', // 'notes' | 'overview'
+      isPlaying: true,
+      isMuted: false,
+      playbackRate: 1.0,
+      ccOn: true,
+      progressPct: 24,
+      quizTimerSec: 360, // 06:00
+      completedIds: new Set([1]),
+      checklist: {
+        1: [true, true, false, false],
+        2: [false, false, false, false],
+        3: [false, false, false, false],
+        4: [false, false, false, false],
+        5: [false, false, false, false],
+        6: [false, false, false, false]
+      },
+      quizAnswers: {},
+      photos: {},
+      customVideos: {},
+      notes: {}
+    };
+
+    let playInterval = null;
+    let quizInterval = null;
+    let toastTimeout = null;
+
+    // 頁面載入後初始化
+    window.onload = function () {
+      renderSidebar();
+      renderOverview();
+      updateProgressUI();
+      selectUnit(1, false);
+      startVideoTimer();
+      startQuizTimer();
+    };
+
+    // ==================== 視圖與導覽 ====================
+
+    function openOverviewView() {
+      document.getElementById('workspace-view').classList.add('hidden');
+      document.getElementById('overview-view').classList.remove('hidden');
+      document.getElementById('overview-current-num').textContent = state.activeUnitId;
+      renderOverview();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function enterUnit(unitId, mode = 'course') {
+      document.getElementById('overview-view').classList.add('hidden');
+      document.getElementById('workspace-view').classList.remove('hidden');
+      selectUnit(unitId, false);
+      switchMode(mode);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar(open) {
+      const aside = document.getElementById('unit-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (open) {
+        aside.classList.remove('hidden');
+        aside.classList.add('fixed', 'inset-y-0', 'left-0', 'max-w-xs', 'overflow-y-auto', 'rounded-none', 'rounded-r-3xl');
+        backdrop.classList.remove('hidden');
+      } else {
+        aside.classList.add('hidden');
+        aside.classList.remove('fixed', 'inset-y-0', 'left-0', 'max-w-xs', 'overflow-y-auto', 'rounded-none', 'rounded-r-3xl');
+        aside.classList.add('lg:block');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function openCatalogModal(open) {
+      const modal = document.getElementById('catalog-modal');
+      if (open) {
+        renderCatalogModal();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function openGuideModal(open) {
+      const modal = document.getElementById('guide-modal');
+      if (open) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function selectUnit(unitId, closeDrawer = true) {
+      const lesson = LESSONS.find((l) => l.id === unitId);
+      if (!lesson) return;
+      state.activeUnitId = unitId;
+
+      if (closeDrawer) toggleMobileSidebar(false);
+
+      renderSidebar();
+      renderStageHeader(lesson);
+      renderCourseView(lesson);
+      renderPracticeView(lesson);
+      renderQuizView(lesson);
+      document.getElementById('quiz-feedback-panel').classList.add('hidden');
+    }
+
+    function renderStageHeader(lesson) {
+      const done = state.completedIds.has(lesson.id);
+      document.getElementById('stage-lesson-pill').textContent = lesson.label;
+      document.getElementById('stage-duration-pill').textContent = lesson.duration;
+      document.getElementById('stage-lesson-title').textContent = lesson.title;
+      document.getElementById('stage-lesson-focus').textContent = lesson.focus;
+      document.getElementById('stage-lesson-output').textContent = `產出：${lesson.output}`;
+
+      const statusEl = document.getElementById('stage-status-pill');
+      if (done) {
+        statusEl.textContent = '✓ 已完成';
+        statusEl.className = 'px-2.5 py-1 rounded-full bg-sageSoft text-sage text-xs font-extrabold';
+      } else {
+        statusEl.textContent = '學習中';
+        statusEl.className = 'px-2.5 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold';
+      }
+    }
+
+    function switchMode(mode) {
+      state.activeMode = mode;
+      ['course', 'practice', 'quiz'].forEach((m) => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          btn.className =
+            'px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-accent text-white shadow-sm';
+          view.classList.remove('hidden');
+        } else {
+          btn.className =
+            'px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-muted hover:text-ink hover:bg-card/70';
+          view.classList.add('hidden');
+        }
+      });
+
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      updateStepBadge(lesson);
+      if (mode === 'quiz') {
+        renderQuizView(lesson);
+      }
+    }
+
+    function navigateStep(delta) {
+      const idx = LESSONS.findIndex((l) => l.id === state.activeUnitId);
+      if (delta > 0) {
+        if (state.activeMode === 'course') {
+          switchMode('practice');
+        } else if (state.activeMode === 'practice') {
+          switchMode('quiz');
+        } else if (idx < LESSONS.length - 1) {
+          selectUnit(LESSONS[idx + 1].id);
+          switchMode('course');
+          showToast(`已進入${LESSONS[idx + 1].label}：${LESSONS[idx + 1].title}`);
+        } else {
+          openOverviewView();
+          showToast('已完成 6 堂課瀏覽，回到課程總覽');
+        }
+      } else {
+        if (state.activeMode === 'quiz') {
+          switchMode('practice');
+        } else if (state.activeMode === 'practice') {
+          switchMode('course');
+        } else if (idx > 0) {
+          selectUnit(LESSONS[idx - 1].id);
+          switchMode('quiz');
+          showToast(`已回到${LESSONS[idx - 1].label}：${LESSONS[idx - 1].title}`);
+        } else {
+          showToast('目前已在第 1 堂課程頁');
+        }
+      }
+    }
+
+    // ==================== 側邊欄、總覽與目錄 ====================
+
+    function renderSidebar() {
+      const list = document.getElementById('sidebar-units-list');
+      list.innerHTML = LESSONS.map((l) => {
+        const active = l.id === state.activeUnitId;
+        const done = state.completedIds.has(l.id);
+        return `
+          <button
+            type="button"
+            onclick="selectUnit(${l.id})"
+            class="w-full text-left p-3.5 rounded-2xl border transition flex items-start justify-between gap-2.5 ${
+              active
+                ? 'bg-accent text-white border-accent shadow-btn'
+                : 'bg-sand/80 hover:bg-sand text-ink border-warmLine'
+            }"
+          >
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold">
+                <span>${l.label}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${
+                  active ? 'bg-white/20 text-white' : 'bg-card text-muted border border-warmLine'
+                }">${l.duration}</span>
+              </div>
+              <div class="text-sm font-extrabold leading-snug">${l.title}</div>
+              <div class="text-[11px] truncate ${active ? 'text-white/90' : 'text-muted'}">
+                產出：${l.output}
+              </div>
+            </div>
+
+            <span
+              class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${
+                done
+                  ? active
+                    ? 'bg-white text-sage'
+                    : 'bg-sage text-white'
+                  : active
+                  ? 'bg-white/20 text-white'
+                  : 'bg-card text-muted border border-warmLine'
+              }"
+              title="${done ? '已完成' : '尚未完成'}"
+            >
+              ${done ? '✓' : l.id}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderOverview() {
+      const grid = document.getElementById('overview-units-grid');
+      grid.innerHTML = LESSONS.map((l) => {
+        const done = state.completedIds.has(l.id);
+        return `
+          <div
+            onclick="enterUnit(${l.id}, 'course')"
+            class="cursor-pointer bg-card hover:bg-sand/70 rounded-3xl p-5 shadow-card border border-warmLine transition flex flex-col justify-between gap-4"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-xs font-extrabold">
+                  ${l.label}・${l.duration}
+                </span>
+                <span class="text-xs font-extrabold ${done ? 'text-sage' : 'text-muted'}">
+                  ${done ? '✓ 已完成' : '待完成'}
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-ink">${l.title}</h3>
+              <p class="text-xs text-muted leading-relaxed">${l.focus}</p>
+            </div>
+            <div class="pt-3 border-t border-warmLine flex items-center justify-between text-xs">
+              <span class="font-bold text-sage truncate pr-2">產出：${l.output}</span>
+              <span class="font-extrabold text-accent shrink-0">開始學習 →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCatalogModal() {
+      const body = document.getElementById('catalog-modal-body');
+      body.innerHTML = LESSONS.map((l) => {
+        const done = state.completedIds.has(l.id);
+        return `
+          <div
+            onclick="enterUnit(${l.id}, 'course'); openCatalogModal(false);"
+            class="cursor-pointer p-4 rounded-2xl bg-sand hover:bg-warmLine/50 border border-warmLine transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-accent text-white text-xs font-extrabold">${l.label}</span>
+                <span class="font-extrabold text-ink text-sm sm:text-base">${l.title}</span>
+                <span class="text-xs text-muted">(${l.duration})</span>
+              </div>
+              <p class="text-xs text-muted">${l.focus}</p>
+              <p class="text-xs font-bold text-sage">產出：${l.output}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold self-end sm:self-center ${
+              done ? 'bg-sage text-white' : 'bg-card text-muted border border-warmLine'
+            }">
+              ${done ? '✓ 已完成' : '前往學習 →'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgressUI() {
+      const doneCount = state.completedIds.size;
+      const total = LESSONS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      const text = `${doneCount}/${total} 堂 (${pct}%)`;
+
+      document.getElementById('header-progress-fill').style.width = `${pct}%`;
+      document.getElementById('header-progress-count').textContent = text;
+
+      document.getElementById('mobile-progress-fill').style.width = `${pct}%`;
+      document.getElementById('mobile-progress-count').textContent = text;
+
+      document.getElementById('overview-progress-fill').style.width = `${pct}%`;
+      document.getElementById('overview-progress-badge').textContent = `${doneCount}/${total} 堂已完成 (${pct}%)`;
+    }
+
+    // ==================== 模式一：課程頁 ====================
+
+    function renderCourseView(lesson) {
+      document.getElementById('video-header-title').textContent = `示範影片：${lesson.title}`;
+      document.getElementById('video-cc-label').textContent = lesson.narration;
+      document.getElementById('course-narration-text').textContent = lesson.narration;
+      document.getElementById('card-output-text').textContent = lesson.output;
+      document.getElementById('card-materials-text').textContent = lesson.materials;
+      document.getElementById('video-duration').textContent = formatSec(lesson.seconds);
+
+      state.progressPct = 24;
+      syncTimeline(lesson);
+      updateStepBadge(lesson);
+
+      document.getElementById('card-tips-list').innerHTML = lesson.tips
+        .map(
+          (t, i) => `
+          <li class="flex items-start gap-2.5 p-3 rounded-2xl bg-sand/85 border border-warmLine">
+            <span class="w-5 h-5 rounded-full bg-accent text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+            <span class="text-ink leading-relaxed">${t}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      document.getElementById('video-chapters-bar').innerHTML = lesson.chapters
+        .map(
+          (ch) => `
+          <button
+            type="button"
+            onclick="jumpToSec(${ch.sec}, '${ch.label}')"
+            class="px-2.5 py-1 rounded-xl bg-sand hover:bg-accent/15 text-ink hover:text-accent text-xs font-bold border border-warmLine transition"
+          >
+            ${ch.label}
+          </button>
+        `
+        )
+        .join('');
+
+      document.getElementById('course-note-textarea').value = state.notes[lesson.id] || '';
+
+      document.getElementById('subpanel-overview').innerHTML = LESSONS.map((l) => {
+        const done = state.completedIds.has(l.id);
+        const current = l.id === lesson.id;
+        return `
+          <div
+            onclick="selectUnit(${l.id})"
+            class="cursor-pointer p-3.5 rounded-2xl border transition ${
+              current ? 'bg-accent/10 border-accent' : 'bg-sand hover:bg-warmLine/50 border-warmLine'
+            }"
+          >
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-accent">${l.label}</span>
+              <span class="${done ? 'text-sage' : 'text-muted'}">${done ? '✓ 已完成' : l.duration}</span>
+            </div>
+            <div class="text-sm font-extrabold text-ink mt-1">${l.title}</div>
+            <div class="text-xs text-muted mt-0.5 truncate">產出：${l.output}</div>
+          </div>
+        `;
+      }).join('');
+
+      const saved = state.customVideos[lesson.id];
+      document.getElementById('video-url-input').value = saved ? saved.raw : '';
+      applyVideoSlot(lesson);
+      renderSvgDemo(lesson.id);
+    }
+
+    function updateStepBadge(lesson) {
+      // 參考 5 / 15 頁碼進度樣式，反映目前跨單元的學習步驟位置
+      const offset = { course: 0, practice: 1, quiz: 2 }[state.activeMode];
+      const stepNum = Math.min(15, (lesson.id - 1) * 2 + offset + 1);
+      document.getElementById('step-counter-badge').textContent = `${stepNum} / 15`;
+    }
+
+    function switchCourseSubtab(tab) {
+      state.activeSubtab = tab;
+      const notesBtn = document.getElementById('subtab-notes');
+      const overviewBtn = document.getElementById('subtab-overview');
+      const notesPanel = document.getElementById('subpanel-notes');
+      const overviewPanel = document.getElementById('subpanel-overview');
+
+      if (tab === 'notes') {
+        notesBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-accent/15 text-accent transition';
+        overviewBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-muted hover:text-ink hover:bg-sand transition';
+        notesPanel.classList.remove('hidden');
+        overviewPanel.classList.add('hidden');
+      } else {
+        overviewBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-accent/15 text-accent transition';
+        notesBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-muted hover:text-ink hover:bg-sand transition';
+        overviewPanel.classList.remove('hidden');
+        notesPanel.classList.add('hidden');
+      }
+    }
+
+    function saveNote() {
+      state.notes[state.activeUnitId] = document.getElementById('course-note-textarea').value;
+    }
+
+    function clearNote() {
+      state.notes[state.activeUnitId] = '';
+      document.getElementById('course-note-textarea').value = '';
+      showToast('已清除本堂課堂筆記');
+    }
+
+    function toggleVideoSourcePanel() {
+      document.getElementById('video-source-panel').classList.toggle('hidden');
+    }
+
+    function loadCustomVideo() {
+      const raw = document.getElementById('video-url-input').value.trim();
+      if (!raw) {
+        showToast('請輸入 YouTube 網址或 MP4 路徑');
+        return;
+      }
+      const ytMatch = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch && ytMatch[1]) {
+        state.customVideos[state.activeUnitId] = {
+          kind: 'youtube',
+          raw,
+          embed: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`
+        };
+      } else {
+        state.customVideos[state.activeUnitId] = {
+          kind: 'mp4',
+          raw
+        };
+      }
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      applyVideoSlot(lesson);
+      showToast('已套用自訂影片來源');
+    }
+
+    function restoreDefaultDemo() {
+      delete state.customVideos[state.activeUnitId];
+      document.getElementById('video-url-input').value = '';
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      applyVideoSlot(lesson);
+      showToast('已切回內建示範畫面');
+    }
+
+    function applyVideoSlot(lesson) {
+      const custom = state.customVideos[lesson.id];
+      const extSlot = document.getElementById('external-video-slot');
+      const svgSlot = document.getElementById('default-svg-slot');
+      const badge = document.getElementById('video-mode-badge');
+
+      if (!custom) {
+        extSlot.classList.add('hidden');
+        extSlot.innerHTML = '';
+        svgSlot.classList.remove('hidden');
+        badge.textContent = '示範動畫畫面';
+        return;
+      }
+
+      svgSlot.classList.add('hidden');
+      extSlot.classList.remove('hidden');
+
+      if (custom.kind === 'youtube') {
+        badge.textContent = 'YouTube 影片';
+        extSlot.innerHTML = `<iframe class="w-full h-full" src="${custom.embed}" title="${lesson.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        badge.textContent = `MP4：${custom.raw}`;
+        extSlot.innerHTML = `<video id="local-mp4-player" class="w-full h-full object-contain bg-black" controls src="${custom.raw}"></video>`;
+        const vid = document.getElementById('local-mp4-player');
+        if (vid) {
+          vid.muted = state.isMuted;
+          vid.playbackRate = state.playbackRate;
+        }
+      }
+    }
+
+    function startVideoTimer() {
+      if (playInterval) clearInterval(playInterval);
+      playInterval = setInterval(() => {
+        if (!state.isPlaying || state.activeMode !== 'course') return;
+        state.progressPct += 0.8 * state.playbackRate;
+        if (state.progressPct > 100) state.progressPct = 0;
+        const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+        if (lesson) syncTimeline(lesson);
+      }, 1000);
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      document.getElementById('play-icon').textContent = state.isPlaying ? '⏸' : '▶';
+      const el = document.querySelector('#default-svg-slot .anim-float');
+      if (el) el.classList.toggle('paused-anim', !state.isPlaying);
+      const vid = document.getElementById('local-mp4-player');
+      if (vid) {
+        if (state.isPlaying) vid.play().catch(() => {});
+        else vid.pause();
+      }
+    }
+
+    function replayVideo() {
+      state.progressPct = 0;
+      state.isPlaying = true;
+      document.getElementById('play-icon').textContent = '⏸';
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      syncTimeline(lesson);
+      const vid = document.getElementById('local-mp4-player');
+      if (vid) {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      }
+      showToast('已從頭重播');
+    }
+
+    function toggleMute() {
+      state.isMuted = !state.isMuted;
+      document.getElementById('btn-mute').textContent = state.isMuted ? '🔇 靜音' : '🔊 音量';
+      const vid = document.getElementById('local-mp4-player');
+      if (vid) vid.muted = state.isMuted;
+      showToast(state.isMuted ? '已靜音' : '已開啟音量');
+    }
+
+    function cycleRate() {
+      const list = [0.75, 1.0, 1.25];
+      const next = list[(list.indexOf(state.playbackRate) + 1) % list.length];
+      state.playbackRate = next;
+      const label = `${next.toFixed(2).replace(/\.00$/, '.0')}x`;
+      document.getElementById('btn-rate').textContent = label;
+      document.getElementById('video-rate-tag').textContent = label;
+      const vid = document.getElementById('local-mp4-player');
+      if (vid) vid.playbackRate = next;
+      showToast(`已切換為 ${label} 倍速`);
+    }
+
+    function toggleCc() {
+      state.ccOn = !state.ccOn;
+      const bar = document.getElementById('video-cc-container');
+      const btn = document.getElementById('btn-cc');
+      if (state.ccOn) {
+        bar.classList.remove('hidden');
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-sageSoft text-sage text-xs font-bold border border-sage/30 transition';
+      } else {
+        bar.classList.add('hidden');
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-sand text-muted text-xs font-bold border border-warmLine transition';
+      }
+    }
+
+    function seekVideo(event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const ratio = (event.clientX - rect.left) / rect.width;
+      state.progressPct = Math.max(0, Math.min(100, ratio * 100));
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      syncTimeline(lesson);
+    }
+
+    function jumpToSec(sec, label) {
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      state.progressPct = Math.min(98, (sec / lesson.seconds) * 100);
+      state.isPlaying = true;
+      document.getElementById('play-icon').textContent = '⏸';
+      syncTimeline(lesson);
+      const vid = document.getElementById('local-mp4-player');
+      if (vid) {
+        vid.currentTime = sec;
+        vid.play().catch(() => {});
+      }
+      showToast(`跳轉至 ${label}`);
+    }
+
+    function syncTimeline(lesson) {
+      if (!lesson) return;
+      document.getElementById('video-progress-bar').style.width = `${state.progressPct}%`;
+      const cur = Math.round((state.progressPct / 100) * lesson.seconds);
+      document.getElementById('video-elapsed').textContent = formatSec(cur);
+    }
+
+    function formatSec(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderSvgDemo(lessonId) {
+      const slot = document.getElementById('default-svg-slot');
+      const info = {
+        1: { line1: '工具認識與舒服握姿', line2: '手腕放鬆・穩定繞線與持針手感', col: '#E07A38' },
+        2: { line1: '鎖針起針與短針練習', line2: '產出：一條平整的短針練習帶', col: '#3D7A5A' },
+        3: { line1: '環形起針與加針技巧', line2: '產出：一片不皺不縮的圓形織片', col: '#E07A38' },
+        4: { line1: '中長針與長針：拉高高度', line2: '產出：具備高低層次的織片樣本', col: '#3D7A5A' },
+        5: { line1: '藏線收尾與織片定型', line2: '產出：藏好線頭、邊緣平整的成品', col: '#E07A38' },
+        6: { line1: '迷你單品實作：小帽子／杯墊', line2: '產出：可使用的迷你小帽子或杯墊成品', col: '#3D7A5A' }
+      }[lessonId];
+
+      slot.innerHTML = `
+        <svg viewBox="0 0 490 185" class="w-full max-w-md h-auto anim-float">
+          <rect x="30" y="14" width="430" height="156" rx="22" fill="#FFFDF9" fill-opacity="0.93" stroke="#E6DDD0" stroke-width="2" />
+          <circle cx="132" cy="92" r="46" fill="${info.col}" fill-opacity="0.14" stroke="${info.col}" stroke-width="3" />
+          <circle cx="132" cy="92" r="24" fill="none" stroke="#2D241E" stroke-width="3" stroke-dasharray="7 5" class="anim-flow" />
+          <line x1="92" y1="128" x2="176" y2="54" stroke="#2D241E" stroke-width="6" stroke-linecap="round" />
+          <circle cx="180" cy="51" r="6" fill="${info.col}" />
+          <text x="205" y="76" fill="#2D241E" font-size="15.5" font-weight="800">${info.line1}</text>
+          <text x="205" y="103" fill="${info.col}" font-size="12.5" font-weight="700">${info.line2}</text>
+          <rect x="205" y="120" width="225" height="28" rx="10" fill="#F3EFE8" />
+          <text x="317" y="138" text-anchor="middle" fill="#6E6259" font-size="11" font-weight="600">鉤鉤迪・支援 0.75x 慢速與自訂影片</text>
+        </svg>
+      `;
+    }
+
+    // ==================== 模式二：練習頁與 AI 互動助教 ====================
+
+    function renderPracticeView(lesson) {
+      document.getElementById('practice-steps-list').innerHTML = lesson.steps
+        .map((st) => `<li>${st}</li>`)
+        .join('');
+
+      document.getElementById('practice-comparison-cards').innerHTML = lesson.comparisons
+        .map((c) => {
+          const isGood = c.kind === 'good';
+          const graphic = isGood
+            ? `<svg viewBox="0 0 110 54" class="w-full h-12 mx-auto"><rect x="18" y="9" width="74" height="36" rx="9" fill="#3D7A5A" fill-opacity="0.16" stroke="#3D7A5A" stroke-width="2.5"/><line x1="28" y1="21" x2="82" y2="21" stroke="#3D7A5A" stroke-width="2" stroke-dasharray="4 3"/><line x1="28" y1="33" x2="82" y2="33" stroke="#3D7A5A" stroke-width="2" stroke-dasharray="4 3"/></svg>`
+            : c.kind === 'loose'
+            ? `<svg viewBox="0 0 110 54" class="w-full h-12 mx-auto"><path d="M14 27 Q28 9 42 27 T70 27 T96 27" fill="none" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/><path d="M14 39 Q28 21 42 39 T70 39 T96 39" fill="none" stroke="#E07A38" stroke-width="2" stroke-dasharray="3 3"/></svg>`
+            : `<svg viewBox="0 0 110 54" class="w-full h-12 mx-auto"><path d="M20 14 Q55 50 90 14" fill="none" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/><line x1="30" y1="22" x2="80" y2="22" stroke="#E07A38" stroke-width="2" stroke-dasharray="3 3"/></svg>`;
+
+          return `
+            <div class="p-3 rounded-2xl border ${isGood ? 'bg-sageSoft/60 border-sage/40' : 'bg-sand border-warmLine'} text-center space-y-1">
+              ${graphic}
+              <div class="text-xs font-extrabold ${isGood ? 'text-sage' : 'text-accent'}">${c.title}</div>
+              <p class="text-[11px] text-muted leading-snug">${c.desc}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      renderChecklist(lesson);
+
+      document.getElementById('ai-quick-chips').innerHTML = lesson.quickQuestions
+        .map(
+          (item, idx) => `
+          <button
+            type="button"
+            onclick="askQuickAi(${lesson.id}, ${idx})"
+            class="px-3 py-1.5 rounded-xl bg-sand hover:bg-accent/15 text-ink hover:text-accent text-xs font-bold border border-warmLine transition text-left"
+          >
+            ${item.q}
+          </button>
+        `
+        )
+        .join('');
+
+      document.getElementById('ai-chat-box').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-card border border-warmLine text-ink leading-relaxed">
+          <div class="text-[11px] font-extrabold text-sage mb-1">AI 互動助教</div>
+          你好！歡迎來到<strong>${lesson.label}：${lesson.title}</strong>練習區。你可以點選上方常見卡關按鈕、輸入問題，或按「檢核回饋」讓我對照檢核清單幫你檢查。
+        </div>
+      `;
+    }
+
+    function renderChecklist(lesson) {
+      const checks = state.checklist[lesson.id] || [false, false, false, false];
+      const count = checks.filter(Boolean).length;
+
+      document.getElementById('practice-check-count').textContent = `已勾選 ${count} / 4 項`;
+      document.getElementById('quiz-check-count-badge').textContent = `檢核 ${count} / 4 項`;
+
+      const renderList = (compact) =>
+        lesson.checklist
+          .map((item, idx) => {
+            const on = !!checks[idx];
+            return `
+              <button
+                type="button"
+                onclick="toggleCheck(${lesson.id}, ${idx})"
+                class="w-full text-left ${compact ? 'px-3 py-2 rounded-xl text-xs' : 'p-3 rounded-2xl text-xs sm:text-sm'} border transition flex items-start gap-2.5 ${
+                  on
+                    ? 'bg-sageSoft border-sage/40 text-ink font-bold'
+                    : 'bg-sand/75 hover:bg-sand border-warmLine text-muted'
+                }"
+              >
+                <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 border ${
+                  on ? 'bg-sage text-white border-sage' : 'bg-card text-transparent border-warmLine'
+                }">✓</span>
+                <span>${item}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+      document.getElementById('practice-checklist-items').innerHTML = renderList(false);
+      document.getElementById('quiz-checklist-items').innerHTML = renderList(true);
+    }
+
+    function toggleCheck(lessonId, idx) {
+      state.checklist[lessonId][idx] = !state.checklist[lessonId][idx];
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      renderChecklist(lesson);
+    }
+
+    function askQuickAi(lessonId, idx) {
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      const item = lesson.quickQuestions[idx];
+      addChatMessage('user', item.q);
+
+      setTimeout(() => {
+        addChatMessage(
+          'ai',
+          `<p class="leading-relaxed">${item.a}</p>
+           <button type="button" onclick="switchMode('course'); jumpToSec(${item.sec}, '${item.time} 段落');" class="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-bold transition">
+             跳回影片 ${item.time} 段落 →
+           </button>`
+        );
+      }, 180);
+    }
+
+    function sendCustomAiQuestion(event) {
+      event.preventDefault();
+      const input = document.getElementById('ai-custom-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addChatMessage('user', text);
+      input.value = '';
+
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      const ch = lesson.chapters[0];
+
+      setTimeout(() => {
+        let reply = `關於「${text}」，建議先對照本堂重點：${lesson.tips[0]}`;
+        if (text.includes('荷葉') || text.includes('波浪') || text.includes('皺')) {
+          reply = '織片起波浪或變荷葉邊多半是加針密度偏高，建議檢查每圈加針間隔，必要時拆開微調。';
+        } else if (text.includes('窄') || text.includes('漏')) {
+          reply = '邊緣越勾越窄通常是換行時漏勾了邊緣針目，建議在頭尾針目別上記號扣。';
+        } else if (text.includes('緊') || text.includes('痠')) {
+          reply = '線太緊或手痠時，先讓手腕放鬆，拉線圈時留出針桿滑動空間再進行下一步。';
+        }
+        addChatMessage(
+          'ai',
+          `<p class="leading-relaxed">${reply}</p>
+           <button type="button" onclick="switchMode('course'); jumpToSec(${ch.sec}, '${ch.label}');" class="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sage text-white text-xs font-bold transition">
+             跳回影片 ${ch.label} →
+           </button>`
+        );
+      }, 200);
+    }
+
+    function checkPracticeWithAi() {
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      const checks = state.checklist[lesson.id] || [false, false, false, false];
+      const count = checks.filter(Boolean).length;
+      const ch = lesson.chapters[1] || lesson.chapters[0];
+
+      if (count >= 3) {
+        addChatMessage(
+          'ai',
+          `<p class="font-extrabold text-sage">已符合 ${count} / 4 項檢核！</p>
+           <p class="mt-1 leading-relaxed">實作狀態已達建議標準，可以前往「測驗頁」完成觀念題與作品上傳交卷。</p>`
+        );
+      } else {
+        const missingIdx = checks.findIndex((v) => !v);
+        const missingItem = lesson.checklist[missingIdx] || lesson.checklist[0];
+        addChatMessage(
+          'ai',
+          `<p class="font-extrabold text-accent">目前勾選 ${count} / 4 項（建議達 3 項）</p>
+           <p class="mt-1 leading-relaxed">建議先確認「${missingItem}」，並可跳回影片 ${ch.label} 重新核對。</p>
+           <button type="button" onclick="switchMode('course'); jumpToSec(${ch.sec}, '${ch.label}');" class="mt-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-accent text-white text-xs font-bold transition">
+             跳回影片 ${ch.label} →
+           </button>`
+        );
+      }
+    }
+
+    function addChatMessage(role, html) {
+      const box = document.getElementById('ai-chat-box');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = `<div class="bg-accent text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm max-w-[85%] font-medium shadow-xs">${html}</div>`;
+      } else {
+        div.className = 'p-3.5 rounded-2xl bg-card border border-warmLine text-ink space-y-1';
+        div.innerHTML = `<div class="text-[11px] font-extrabold text-sage">AI 互動助教</div>${html}`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ==================== 模式三：測驗頁（無提示按鈕） ====================
+
+    function startQuizTimer() {
+      if (quizInterval) clearInterval(quizInterval);
+      quizInterval = setInterval(() => {
+        if (state.activeMode === 'quiz' && state.quizTimerSec > 0) {
+          state.quizTimerSec -= 1;
+          document.getElementById('quiz-countdown-display').textContent = formatSec(state.quizTimerSec);
+        }
+      }, 1000);
+    }
+
+    function renderQuizView(lesson) {
+      renderQuizQuestions(lesson);
+      renderPhotoPreview(lesson.id);
+      renderChecklist(lesson);
+    }
+
+    function renderQuizQuestions(lesson) {
+      const answered = lesson.quiz.filter(
+        (_, idx) => state.quizAnswers[`${lesson.id}-${idx}`] !== undefined
+      ).length;
+      const total = lesson.quiz.length;
+      const left = total - answered;
+
+      document.getElementById('quiz-answered-summary').textContent = `觀念題已作答：${answered} / ${total} 題`;
+      const badge = document.getElementById('quiz-unanswered-badge');
+      if (left === 0) {
+        badge.textContent = '觀念題已全數作答';
+        badge.className = 'px-3 py-1 rounded-full bg-sageSoft text-sage text-xs font-extrabold';
+      } else {
+        badge.textContent = `尚有 ${left} 題未作答`;
+        badge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold';
+      }
+
+      document.getElementById('quiz-questions-area').innerHTML = lesson.quiz
+        .map((qObj, qIdx) => {
+          const picked = state.quizAnswers[`${lesson.id}-${qIdx}`];
+          const done = picked !== undefined;
+
+          const optsHtml = qObj.options
+            .map((opt, oIdx) => {
+              let cls = 'bg-sand hover:bg-warmLine/60 border-warmLine text-ink';
+              if (done) {
+                if (oIdx === qObj.answer) {
+                  cls = 'bg-sageSoft border-sage text-sage font-extrabold';
+                } else if (oIdx === picked) {
+                  cls = 'bg-rose-50 border-rose-300 text-rose-700 font-bold';
+                } else {
+                  cls = 'bg-sand/50 border-warmLine/60 text-muted';
+                }
+              }
+              return `
+                <button
+                  type="button"
+                  onclick="answerQuiz(${lesson.id}, ${qIdx}, ${oIdx})"
+                  class="w-full text-left p-3 rounded-2xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 ${cls}"
+                >
+                  <span>${opt}</span>
+                  ${
+                    done && oIdx === qObj.answer
+                      ? '<span class="text-xs font-extrabold text-sage shrink-0">正確</span>'
+                      : done && oIdx === picked
+                      ? '<span class="text-xs font-extrabold text-rose-600 shrink-0">未答對</span>'
+                      : ''
+                  }
+                </button>
+              `;
+            })
+            .join('');
+
+          const explainHtml = done
+            ? `
+              <div class="p-3 rounded-2xl text-xs leading-relaxed ${
+                picked === qObj.answer
+                  ? 'bg-sageSoft text-sage font-medium'
+                  : 'bg-amber-50 text-amber-900 border border-amber-200'
+              }">
+                <strong>${picked === qObj.answer ? '回答正確：' : '解析說明：'}</strong>${qObj.explain}
+              </div>
+            `
+            : '';
+
+          return `
+            <div class="space-y-2.5 p-4 rounded-2xl bg-sand/55 border border-warmLine">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-sm font-extrabold text-ink leading-snug">${qObj.q}</div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
+                  done ? 'bg-sageSoft text-sage' : 'bg-amber-100 text-amber-900'
+                }">${done ? '已作答' : '未作答'}</span>
+              </div>
+              <div class="space-y-2">${optsHtml}</div>
+              ${explainHtml}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function answerQuiz(lessonId, qIdx, oIdx) {
+      state.quizAnswers[`${lessonId}-${qIdx}`] = oIdx;
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      renderQuizQuestions(lesson);
+    }
+
+    function onPhotoFileChange(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.photos[state.activeUnitId] = {
+          type: 'file',
+          src: e.target.result,
+          caption: `已上傳照片：${file.name}`
+        };
+        renderPhotoPreview(state.activeUnitId);
+        showToast('已載入作品照片');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useSamplePhoto(mode) {
+      const id = state.activeUnitId;
+      if (mode === 'pass') {
+        state.checklist[id] = [true, true, true, false];
+        state.photos[id] = {
+          type: 'pass',
+          caption: '範例照：符合 3 / 4 項檢核標準'
+        };
+        showToast('已套用合格範例照（3/4 項）');
+      } else {
+        state.checklist[id] = [true, false, false, false];
+        state.photos[id] = {
+          type: 'fail',
+          caption: '範例照：僅符合 1 / 4 項（待修正）'
+        };
+        showToast('已套用待修正範例照（1/4 項）');
+      }
+      const lesson = LESSONS.find((l) => l.id === id);
+      renderChecklist(lesson);
+      renderPhotoPreview(id);
+    }
+
+    function removePhotoFile() {
+      delete state.photos[state.activeUnitId];
+      renderPhotoPreview(state.activeUnitId);
+    }
+
+    function renderPhotoPreview(lessonId) {
+      const photo = state.photos[lessonId];
+      const emptyBox = document.getElementById('photo-empty-state');
+      const previewBox = document.getElementById('photo-preview-state');
+      const mediaBox = document.getElementById('photo-preview-media');
+      const caption = document.getElementById('photo-preview-caption');
+
+      if (!photo) {
+        emptyBox.classList.remove('hidden');
+        previewBox.classList.add('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      previewBox.classList.remove('hidden');
+      caption.textContent = photo.caption;
+
+      if (photo.type === 'file' && photo.src) {
+        mediaBox.innerHTML = `<img src="${photo.src}" alt="作品照片預覽" class="w-full h-40 object-cover" />`;
+      } else {
+        const stroke = photo.type === 'pass' ? '#3D7A5A' : '#E07A38';
+        mediaBox.innerHTML = `
+          <svg viewBox="0 0 240 115" class="w-full h-32 bg-sand">
+            <circle cx="120" cy="56" r="36" fill="${stroke}" fill-opacity="0.16" stroke="${stroke}" stroke-width="3" />
+            <circle cx="120" cy="56" r="18" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="5 4" />
+            <text x="120" y="104" text-anchor="middle" fill="#2D241E" font-size="11" font-weight="700">${photo.caption}</text>
+          </svg>
+        `;
+      }
+    }
+
+    function retryQuiz() {
+      const id = state.activeUnitId;
+      const lesson = LESSONS.find((l) => l.id === id);
+      lesson.quiz.forEach((_, idx) => {
+        delete state.quizAnswers[`${id}-${idx}`];
+      });
+      document.getElementById('quiz-feedback-panel').classList.add('hidden');
+      renderQuizQuestions(lesson);
+      showToast('已重設測驗作答，請重新作答');
+    }
+
+    function submitQuizAndWork() {
+      const lesson = LESSONS.find((l) => l.id === state.activeUnitId);
+      const panel = document.getElementById('quiz-feedback-panel');
+      panel.classList.remove('hidden');
+
+      const unansweredNums = lesson.quiz
+        .map((_, idx) => (state.quizAnswers[`${lesson.id}-${idx}`] === undefined ? idx + 1 : null))
+        .filter((v) => v !== null);
+
+      if (unansweredNums.length > 0) {
+        panel.className = 'rounded-2xl p-4 sm:p-5 border border-amber-300 bg-amber-50 space-y-2';
+        panel.innerHTML = `
+          <div class="text-sm font-extrabold text-amber-900">尚有未作答的觀念題</div>
+          <p class="text-xs sm:text-sm text-amber-800">
+            請先完成左側第 ${unansweredNums.join('、')} 題選擇題，再點擊「交卷並查看回饋」。
+          </p>
+        `;
+        return;
+      }
+
+      const checks = state.checklist[lesson.id] || [false, false, false, false];
+      const checkPassed = checks.filter(Boolean).length;
+      let correctCount = 0;
+      lesson.quiz.forEach((qObj, idx) => {
+        if (state.quizAnswers[`${lesson.id}-${idx}`] === qObj.answer) correctCount += 1;
+      });
+
+      const passed = checkPassed >= 3 && correctCount >= 1;
+
+      if (passed) {
+        state.completedIds.add(lesson.id);
+        updateProgressUI();
+        renderSidebar();
+        renderStageHeader(lesson);
+
+        const nextLesson = LESSONS.find((l) => l.id === lesson.id + 1);
+        const nextBtn = nextLesson
+          ? `<button type="button" onclick="selectUnit(${nextLesson.id}); switchMode('course');" class="mt-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
+               前往${nextLesson.label}：${nextLesson.title} →
+             </button>`
+          : `<div class="mt-2 p-3 rounded-xl bg-card border border-sage/30 text-xs font-extrabold text-sage">
+               恭喜完成全部 6 堂課！你已做出屬於自己的第一個鉤針作品。
+             </div>`;
+
+        panel.className = 'rounded-2xl p-4 sm:p-5 border border-sage bg-sageSoft space-y-2';
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-base font-extrabold text-sage">通過本堂評量與檢核！</span>
+            <span class="px-3 py-0.5 rounded-full bg-sage text-white text-xs font-extrabold">
+              觀念題 ${correctCount}/${lesson.quiz.length}・檢核 ${checkPassed}/4 項
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-ink leading-relaxed">
+            已更新「${lesson.label}：${lesson.title}」完成狀態與整體進度。
+          </p>
+          ${nextBtn}
+        `;
+        showToast(`${lesson.label}已完成！`);
+      } else {
+        const failedItems = lesson.checklist.filter((_, idx) => !checks[idx]);
+        const ch = lesson.chapters[lesson.chapters.length - 1];
+
+        panel.className = 'rounded-2xl p-4 sm:p-5 border border-accent bg-accent/10 space-y-2.5';
+        panel.innerHTML = `
+          <div class="text-base font-extrabold text-accent">
+            尚未達通過門檻（需檢核 ≥ 3/4 項且觀念題至少答對 1 題）
+          </div>
+          <div class="text-xs sm:text-sm text-ink space-y-1">
+            <p>目前觀念題答對 ${correctCount}/${lesson.quiz.length} 題、檢核符合 ${checkPassed}/4 項。</p>
+            ${
+              failedItems.length > 0
+                ? `<p class="text-muted"><strong>建議加強檢核：</strong>${failedItems.slice(0, 2).join('；')}</p>`
+                : ''
+            }
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="retryQuiz()" class="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink/90 text-white text-xs font-bold transition">
+              重新作答
+            </button>
+            <button type="button" onclick="switchMode('course'); jumpToSec(${ch.sec}, '${ch.label}');" class="px-3.5 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-xs font-bold transition">
+              回看影片 ${ch.label}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== 輕量提示工具 ====================
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
